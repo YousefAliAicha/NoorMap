@@ -1,0 +1,31 @@
+{
+  "iso_a3": "ESP",
+  "country": "Spain",
+  "country_ar": "إسبانيا",
+  "regions": [
+    {"id": "madrid", "name": "Madrid", "name_ar": "مدريد", "center": [-3.70, 40.42]},
+    {"id": "catalonia", "name": "Catalonia", "name_ar": "كتالونيا", "center": [2.17, 41.39]},
+    {"id": "andalusia", "name": "Andalusia", "name_ar": "الأندلس", "center": [-4.42, 36.72]},
+    {"id": "valencia", "name": "Valencia", "name_ar": "فالنسيا", "center": [-0.38, 39.47]},
+    {"id": "galicia", "name": "Galicia", "name_ar": "غاليسيا", "center": [-8.54, 42.88]},
+    {"id": "basque", "name": "Basque Country", "name_ar": "الباسك", "center": [-2.67, 43.26]},
+    {"id": "castile_leon", "name": "Castile and León", "name_ar": "قشتالة وليون", "center": [-4.73, 41.65]},
+    {"id": "aragon", "name": "Aragon", "name_ar": "أراغون", "center": [-0.88, 41.65]},
+    {"id": "extremadura", "name": "Extremadura", "name_ar": "إكستريمادورا", "center": [-6.34, 39.47]},
+    {"id": "murcia", "name": "Murcia", "name_ar": "مرسية", "center": [-1.13, 37.99]},
+    {"id": "asturias", "name": "Asturias", "name_ar": "أستورياس", "center": [-5.84, 43.36]},
+    {"id": "navarre", "name": "Navarre", "name_ar": "نافارا", "center": [-1.65, 42.82]},
+    {"id": "canary", "name": "Canary Islands", "name_ar": "جزر الكناري", "center": [-15.43, 28.12]},
+    {"id": "balearic", "name": "Balearic Islands", "name_ar": "جزر البليار", "center": [2.65, 39.57]}
+  ],
+  "cities": [
+    {"name": "Madrid", "name_ar": "مدريد", "center": [-3.70, 40.42], "region_id": "madrid"},
+    {"name": "Barcelona", "name_ar": "برشلونة", "center": [2.17, 41.39], "region_id": "catalonia"},
+    {"name": "Valencia", "name_ar": "فالنسيا", "center": [-0.38, 39.47], "region_id": "valencia"},
+    {"name": "Seville", "name_ar": "إشبيلية", "center": [-5.98, 37.39], "region_id": "andalusia"},
+    {"name": "Zaragoza", "name_ar": "سرقسطة", "center": [-0.88, 41.65], "region_id": "aragon"},
+    {"name": "Málaga", "name_ar": "مالقة", "center": [-4.42, 36.72], "region_id": "andalusia"},
+    {"name": "Bilbao", "name_ar": "بلباو", "center": [-2.93, 43.26], "region_id": "basque"},
+    {"name": "Murcia", "name_ar": "مرسية", "center": [-1.13, 37.99], "region_id": "murcia"}
+  ]
+}

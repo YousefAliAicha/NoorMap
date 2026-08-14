@@ -1,0 +1,33 @@
+# Noormap country configuration
+# Change `country` to any supported name (e.g. Spain) and restart to retarget the map.
+
+country: Syria
+
+# Optional explicit bbox [west, south, east, north]. If omitted, resolved from country name.
+# bbox: [35.7, 32.3, 42.4, 37.4]
+
+neighbor_buffer_deg: 1.0
+
+languages:
+  - ar
+  - en
+
+refresh_minutes:
+  weather: 30
+  fires: 15
+  earthquakes: 5
+  events: 15
+  air_quality: 60
+
+alerts:
+  earthquake_min_magnitude: 3.5
+  heat_celsius: 40
+  heavy_rain_mm: 25
+  high_wind_kmh: 60
+  fire_risk_temp_c: 32
+  fire_risk_humidity_max: 30
+  fire_risk_wind_kmh: 25
+  european_aqi_watch: 60
+  european_aqi_warning: 80
+  dust_ugm3_watch: 50
+  dust_ugm3_warning: 100

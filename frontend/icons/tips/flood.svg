@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Flood example">
+  <rect width="320" height="200" fill="#c5d4c8"/>
+  <path d="M0 110h320v90H0z" fill="#3b7dd4" opacity=".55"/>
+  <path d="M0 118c20 8 40-6 60 2s40 10 60 2 40-10 60 0 40 12 60 2 40-8 60 4v74H0z" fill="#2f6bb8" opacity=".45"/>
+  <rect x="50" y="60" width="70" height="55" fill="#5c4a3a"/>
+  <rect x="200" y="48" width="70" height="67" fill="#4a3c30"/>
+  <path d="M30 150h60l-8 18H38z" fill="#1a221c" opacity=".55"/>
+  <circle cx="42" cy="168" r="7" fill="#1a221c"/>
+  <circle cx="78" cy="168" r="7" fill="#1a221c"/>
+</svg>

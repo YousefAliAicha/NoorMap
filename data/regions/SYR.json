@@ -1,0 +1,50 @@
+{
+  "iso_a3": "SYR",
+  "country": "Syria",
+  "country_ar": "سوريا",
+  "polygons": "polygons/SYR.geojson",
+  "default_thresholds": {
+    "heat_celsius": 40,
+    "fire_risk_temp_c": 32,
+    "fire_risk_humidity_max": 30,
+    "fire_risk_wind_kmh": 25,
+    "heavy_rain_mm": 25,
+    "european_aqi_watch": 60,
+    "european_aqi_warning": 80,
+    "dust_ugm3_watch": 50,
+    "dust_ugm3_warning": 100
+  },
+  "regions": [
+    {"id": "damascus", "name": "Damascus", "name_ar": "دمشق", "center": [36.29, 33.51], "radius_km": 18, "climate": "urban", "thresholds": {"heat_celsius": 39, "fire_risk_temp_c": 34}},
+    {"id": "rural_damascus", "name": "Rural Damascus", "name_ar": "ريف دمشق", "center": [36.55, 33.55], "radius_km": 55, "climate": "inland", "thresholds": {"heat_celsius": 40}},
+    {"id": "aleppo", "name": "Aleppo", "name_ar": "حلب", "center": [37.16, 36.20], "radius_km": 70, "climate": "inland", "thresholds": {"heat_celsius": 41, "fire_risk_temp_c": 33}},
+    {"id": "homs", "name": "Homs", "name_ar": "حمص", "center": [36.72, 34.73], "radius_km": 85, "climate": "inland", "thresholds": {"heat_celsius": 41}},
+    {"id": "hama", "name": "Hama", "name_ar": "حماة", "center": [36.75, 35.13], "radius_km": 55, "climate": "inland", "thresholds": {"heat_celsius": 41}},
+    {"id": "latakia", "name": "Latakia", "name_ar": "اللاذقية", "center": [35.78, 35.52], "radius_km": 40, "climate": "coastal", "thresholds": {"heat_celsius": 37, "fire_risk_humidity_max": 40, "heavy_rain_mm": 30, "dust_ugm3_watch": 40}},
+    {"id": "tartus", "name": "Tartus", "name_ar": "طرطوس", "center": [35.89, 34.89], "radius_km": 35, "climate": "coastal", "thresholds": {"heat_celsius": 37, "fire_risk_humidity_max": 40, "heavy_rain_mm": 30}},
+    {"id": "idlib", "name": "Idlib", "name_ar": "إدلب", "center": [36.63, 35.93], "radius_km": 45, "climate": "inland", "thresholds": {"heat_celsius": 40}},
+    {"id": "raqqa", "name": "Raqqa", "name_ar": "الرقة", "center": [39.01, 35.95], "radius_km": 75, "climate": "desert", "thresholds": {"heat_celsius": 43, "fire_risk_temp_c": 30, "fire_risk_humidity_max": 25, "dust_ugm3_watch": 40, "dust_ugm3_warning": 80}},
+    {"id": "deir_ez_zor", "name": "Deir ez-Zor", "name_ar": "دير الزور", "center": [40.14, 35.34], "radius_km": 90, "climate": "desert", "thresholds": {"heat_celsius": 44, "fire_risk_temp_c": 30, "fire_risk_humidity_max": 25, "dust_ugm3_watch": 40, "dust_ugm3_warning": 80}},
+    {"id": "hasakah", "name": "Al-Hasakah", "name_ar": "الحسكة", "center": [40.75, 36.50], "radius_km": 85, "climate": "desert", "thresholds": {"heat_celsius": 43, "fire_risk_temp_c": 30, "dust_ugm3_watch": 40}},
+    {"id": "daraa", "name": "Daraa", "name_ar": "درعا", "center": [36.10, 32.62], "radius_km": 40, "climate": "south", "thresholds": {"heat_celsius": 40}},
+    {"id": "suwayda", "name": "As-Suwayda", "name_ar": "السويداء", "center": [36.57, 32.71], "radius_km": 40, "climate": "highland", "thresholds": {"heat_celsius": 38, "heavy_rain_mm": 20}},
+    {"id": "quneitra", "name": "Quneitra", "name_ar": "القنيطرة", "center": [35.82, 33.12], "radius_km": 25, "climate": "highland", "thresholds": {"heat_celsius": 37, "heavy_rain_mm": 20}}
+  ],
+  "cities": [
+    {"name": "Damascus", "name_ar": "دمشق", "center": [36.29, 33.51], "region_id": "damascus"},
+    {"name": "Aleppo", "name_ar": "حلب", "center": [37.16, 36.20], "region_id": "aleppo"},
+    {"name": "Homs", "name_ar": "حمص", "center": [36.72, 34.73], "region_id": "homs"},
+    {"name": "Latakia", "name_ar": "اللاذقية", "center": [35.78, 35.52], "region_id": "latakia"},
+    {"name": "Hama", "name_ar": "حماة", "center": [36.75, 35.13], "region_id": "hama"},
+    {"name": "Raqqa", "name_ar": "الرقة", "center": [39.01, 35.95], "region_id": "raqqa"},
+    {"name": "Deir ez-Zor", "name_ar": "دير الزور", "center": [40.14, 35.34], "region_id": "deir_ez_zor"},
+    {"name": "Al-Hasakah", "name_ar": "الحسكة", "center": [40.75, 36.50], "region_id": "hasakah"},
+    {"name": "Qamishli", "name_ar": "القامشلي", "center": [41.23, 37.05], "region_id": "hasakah"},
+    {"name": "Tartus", "name_ar": "طرطوس", "center": [35.89, 34.89], "region_id": "tartus"},
+    {"name": "Idlib", "name_ar": "إدلب", "center": [36.63, 35.93], "region_id": "idlib"},
+    {"name": "Daraa", "name_ar": "درعا", "center": [36.10, 32.62], "region_id": "daraa"},
+    {"name": "As-Suwayda", "name_ar": "السويداء", "center": [36.57, 32.71], "region_id": "suwayda"},
+    {"name": "Palmyra", "name_ar": "تدمر", "center": [38.27, 34.56], "region_id": "homs"},
+    {"name": "Manbij", "name_ar": "منبج", "center": [37.96, 36.53], "region_id": "aleppo"}
+  ]
+}

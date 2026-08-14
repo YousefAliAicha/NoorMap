@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Noormap — real-time natural disasters and weather" />
+  <title>Noormap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#1a221c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Noormap" />
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/static/icons/icon.svg" />
+</head>
+<body>
+  <a class="skip-link" href="#map" data-i18n="skip_map">تخطي إلى الخريطة</a>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand">Noormap</div>
+        <div class="brand-sub" id="country-label">—</div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="share-btn" data-i18n-aria="share" aria-label="مشاركة الرابط">↗</button>
+        <button type="button" class="icon-btn" id="print-btn" data-i18n-aria="print_brief" aria-label="طباعة الملخص">⎙</button>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Language">EN</button>
+        <button type="button" class="panel-toggle" id="panel-toggle" aria-expanded="false" aria-controls="side-panel">
+          <span data-i18n="alerts">التنبيهات</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="offline-banner" id="offline-banner" hidden role="status" aria-live="polite"></div>
+
+    <div class="danger-board" id="danger-board" data-level="ok" role="status" aria-live="polite">
+      <div class="danger-main">
+        <div class="danger-lights" aria-hidden="true">
+          <span class="light green"></span>
+          <span class="light yellow"></span>
+          <span class="light red"></span>
+        </div>
+        <div class="danger-copy">
+          <div class="danger-question" data-i18n="danger_q">هل يوجد خطر الآن؟</div>
+          <div class="danger-answer" id="danger-answer">—</div>
+        </div>
+      </div>
+      <div class="danger-detail" id="status-text">—</div>
+      <button type="button" class="clear-region" id="clear-region" hidden data-i18n="clear_region">عرض البلد كاملاً</button>
+    </div>
+
+    <main class="stage">
+      <div id="map" role="application" aria-label="Disaster map"></div>
+
+      <details class="map-legend legend-strip" id="map-legend">
+        <summary class="legend-title" data-i18n="legend">معنى الرموز</summary>
+        <div class="legend-scroll">
+          <div class="legend-item"><span class="legend-glyph" data-legend="fire"></span><span data-i18n="layer_fires">حريق</span></div>
+          <div class="legend-item"><span class="legend-glyph" data-legend="quake"></span><span data-i18n="layer_quakes">زلزال</span></div>
+          <div class="legend-item"><span class="legend-glyph" data-legend="flood"></span><span data-i18n="type_flood">فيضان</span></div>
+          <div class="legend-item"><span class="legend-glyph" data-legend="rain"></span><span data-i18n="type_rain">مطر</span></div>
+          <div class="legend-item"><span class="legend-glyph" data-legend="sun"></span><span data-i18n="type_sun">شمس</span></div>
+          <div class="legend-item"><span class="legend-glyph" data-legend="heat"></span><span data-i18n="type_heat">حرارة</span></div>
+          <div class="legend-item"><span class="legend-glyph" data-legend="cloud"></span><span data-i18n="type_cloud">غيم</span></div>
+          <div class="legend-item"><span class="legend-glyph" data-legend="wind"></span><span data-i18n="type_wind">رياح</span></div>
+        </div>
+      </details>
+
+      <div class="map-chrome" id="map-chrome">
+        <div class="timeline-bar" id="timeline-bar" aria-label="Timeline">
+          <label for="timeline-hours"><span data-i18n="timeline">المدى الزمني</span></label>
+          <input type="range" id="timeline-hours" min="6" max="48" step="6" value="48" aria-valuemin="6" aria-valuemax="48" aria-valuenow="48" />
+          <strong id="timeline-label" aria-live="polite">48h</strong>
+        </div>
+
+        <nav class="thumb-dock" id="thumb-dock" aria-label="Quick actions">
+          <button type="button" class="dock-btn" id="dock-alerts">
+            <span class="dock-ico" aria-hidden="true">!</span>
+            <span data-i18n="dock_alerts">تنبيهات</span>
+            <span class="critical-badge dock-badge" id="critical-badge" hidden>0</span>
+          </button>
+          <button type="button" class="dock-btn dock-primary" id="dock-speak">
+            <span class="dock-ico" aria-hidden="true">▶</span>
+            <span data-i18n="dock_speak">اقرأ</span>
+          </button>
+          <button type="button" class="dock-btn" id="dock-report">
+            <span class="dock-ico" aria-hidden="true">+</span>
+            <span data-i18n="dock_report">بلّغ</span>
+          </button>
+        </nav>
+      </div>
+
+      <aside class="side-panel" id="side-panel" aria-label="Alerts and layers">
+        <div class="panel-handle" id="panel-handle"></div>
+        <div class="panel-scroll" id="panel-scroll">
+
+        <section class="panel-section alerts-section" id="alerts-section">
+          <div class="alerts-head">
+            <h2 data-i18n="alerts">التنبيهات</h2>
+            <span class="badge" id="alert-count">0</span>
+          </div>
+          <div class="alerts-list" id="alerts-list"></div>
+        </section>
+
+        <section class="panel-section brief-section">
+          <h2 data-i18n="brief">الملخص</h2>
+          <ul class="brief-lines" id="brief-lines"></ul>
+          <div class="empty-notes" id="empty-notes"></div>
+          <div class="brief-actions">
+            <button type="button" class="text-btn" id="speak-brief-btn" data-i18n="dock_speak">اقرأ</button>
+            <button type="button" class="text-btn" id="print-brief-btn" data-i18n="print_brief">طباعة</button>
+            <button type="button" class="text-btn" id="share-link-btn" data-i18n="share">مشاركة</button>
+          </div>
+        </section>
+
+        <section class="panel-section weather-summary" id="weather-summary">
+          <h2 data-i18n="weather">الطقس</h2>
+          <div class="wx-now" id="wx-now">
+            <div class="wx-now-icon" id="wx-now-icon" aria-hidden="true"></div>
+            <div class="weather-grid" id="weather-grid">
+              <div class="wx-item"><span data-i18n="temp">الحرارة</span><strong id="wx-temp">—</strong></div>
+              <div class="wx-item"><span data-i18n="wind">الرياح</span><strong id="wx-wind">—</strong></div>
+              <div class="wx-item"><span data-i18n="humidity">الرطوبة</span><strong id="wx-humidity">—</strong></div>
+            </div>
+          </div>
+          <div class="forecast" id="forecast-strip"></div>
+        </section>
+
+        <details class="panel-section tips-section" id="tips-section">
+          <summary data-i18n="tips_title">كيف يبدو؟</summary>
+          <p class="report-help" data-i18n="tips_help">رسوم توضيحية بسيطة — ليست بديلاً عن الجهات الرسمية.</p>
+          <div class="tip-cards">
+            <figure class="tip-card">
+              <img src="/static/icons/tips/smoke.svg" alt="" width="320" height="200" loading="lazy" />
+              <figcaption data-i18n="tip_smoke_cap">دخان متصاعد = ابتعد وأبلِغ</figcaption>
+            </figure>
+            <figure class="tip-card">
+              <img src="/static/icons/tips/flood.svg" alt="" width="320" height="200" loading="lazy" />
+              <figcaption data-i18n="tip_flood_cap">ماء على الطريق = لا تعبر</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <section class="panel-section report-section" id="report-section">
+          <h2 data-i18n="report_title">بلاغ مواطن</h2>
+          <p class="report-help" data-i18n="report_help">اضغط «تحديد على الخريطة» ثم انقر مكان الدخان/الحدث.</p>
+          <button type="button" class="text-btn" id="report-mode-btn" data-i18n="report_pick">تحديد على الخريطة</button>
+          <form id="report-form" class="report-form">
+            <label>
+              <span data-i18n="report_kind">النوع</span>
+              <select id="report-kind">
+                <option value="smoke" data-i18n-option="report_smoke">دخان / حريق</option>
+                <option value="flood" data-i18n-option="report_flood">فيضان</option>
+                <option value="other" data-i18n-option="report_other">أخرى</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="report_note">ملاحظة</span>
+              <input type="text" id="report-note" maxlength="500" />
+            </label>
+            <div class="report-coords">
+              <input type="hidden" id="report-lat" />
+              <input type="hidden" id="report-lon" />
+              <span id="report-coord-label" class="muted">—</span>
+            </div>
+            <button type="submit" class="text-btn" data-i18n="report_submit">إرسال البلاغ</button>
+          </form>
+        </section>
+
+        <details class="panel-more">
+          <summary data-i18n="more_tools">المزيد والأدوات</summary>
+
+          <section class="panel-section">
+            <h2 data-i18n="layers">الطبقات</h2>
+            <div class="layers" id="layer-toggles">
+              <label><input type="checkbox" data-layer="fires" checked /> <span data-i18n="layer_fires">الحرائق</span></label>
+              <label><input type="checkbox" data-layer="quakes" checked /> <span data-i18n="layer_quakes">الزلازل</span></label>
+              <label><input type="checkbox" data-layer="events" checked /> <span data-i18n="layer_events">الأحداث</span></label>
+              <label><input type="checkbox" data-layer="regions" checked /> <span data-i18n="layer_regions">المحافظات</span></label>
+              <label><input type="checkbox" data-layer="risk" /> <span data-i18n="layer_risk">المخاطر</span></label>
+              <label><input type="checkbox" data-layer="weather" /> <span data-i18n="layer_weather">الطقس</span></label>
+              <label><input type="checkbox" data-layer="reports" checked /> <span data-i18n="layer_reports">بلاغات</span></label>
+              <label><input type="checkbox" data-layer="boundary" checked /> <span data-i18n="layer_boundary">الحدود</span></label>
+            </div>
+          </section>
+
+          <section class="panel-section prefs-section" id="prefs-section">
+            <h2 data-i18n="prefs">الإعدادات</h2>
+            <div class="prefs-grid">
+              <label>
+                <span data-i18n="temp_unit">وحدة الحرارة</span>
+                <select id="pref-temp-unit">
+                  <option value="C">°C</option>
+                  <option value="F">°F</option>
+                </select>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="pref-arabic-nums" />
+                <span data-i18n="arabic_numerals">أرقام عربية (٠١٢)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" id="pref-alert-sound" checked />
+                <span data-i18n="alert_sound">صوت للتنبيه الحرج</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel-section history-section" id="history-section">
+            <div class="alerts-head">
+              <h2 data-i18n="history">سجل 7 أيام</h2>
+              <span class="badge" id="history-count">0</span>
+            </div>
+            <div class="history-list" id="history-list"></div>
+          </section>
+
+          <section class="panel-section sources-section">
+            <h2 data-i18n="sources">تحديث المصادر</h2>
+            <div class="source-times" id="source-times"></div>
+            <h3 class="subhead" data-i18n="source_health">صحة المصادر</h3>
+            <div class="source-health" id="source-health"></div>
+          </section>
+
+          <section class="panel-section honesty-section" id="honesty-section">
+            <h2 data-i18n="honesty_title">حدود البيانات</h2>
+            <details class="honesty-box">
+              <summary data-i18n="honesty_summary">ماذا نستطيع / لا نستطيع الادعاء</summary>
+              <ul class="honesty-list">
+                <li data-i18n="honesty_1">نعرض رصد حرائق وأحداث وزلازل من مصادر مفتوحة، مع توقعات طقس ومؤشرات مخاطر تقريبية.</li>
+                <li data-i18n="honesty_2">لا نتنبأ بالزلازل علمياً — أي إشارة زلزال هي رصد بعد الحدوث أو قرب الحدود.</li>
+                <li data-i18n="honesty_3">طبقة «المخاطر» إرشادية وليست إنذاراً رسمياً من جهة حكومية.</li>
+                <li data-i18n="honesty_4">التأخير أو الفجوات في الأقمار/المصادر ممكنة؛ راجع دائماً القنوات الرسمية للطوارئ.</li>
+              </ul>
+            </details>
+          </section>
+        </details>
+
+        <footer class="panel-footer">
+          <p data-i18n="attribution">المصادر: NASA EONET/FIRMS · USGS · Open-Meteo · OpenStreetMap</p>
+          <p class="refresh-meta" id="refresh-meta"></p>
+        </footer>
+
+        </div>
+      </aside>
+    </main>
+
+    <div class="status-banner" id="status-banner" hidden></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/prefs.js"></script>
+  <script src="/static/js/icons.js"></script>
+  <script src="/static/js/layers.js"></script>
+  <script src="/static/js/alerts.js"></script>
+  <script src="/static/js/map.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

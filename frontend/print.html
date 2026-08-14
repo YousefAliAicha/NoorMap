@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noormap — Brief</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a221c;
+      --muted: #4a5a4e;
+      --line: #c9d2c8;
+      --accent: #8a6f2e;
+      --danger: #a33a28;
+      --warn: #9a6f1f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", "Source Sans 3", sans-serif;
+      background: #fff;
+      line-height: 1.45;
+    }
+    html[lang="en"] body { font-family: "Source Sans 3", "IBM Plex Sans Arabic", sans-serif; }
+    .sheet {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.5rem 1.75rem 2rem;
+    }
+    .toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .toolbar button, .toolbar a {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: #f4f6f3;
+      color: var(--ink);
+      padding: 0.4rem 0.75rem;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+    }
+    header .meta {
+      color: var(--muted);
+      margin-top: 0.25rem;
+      font-size: 0.95rem;
+    }
+    .status {
+      margin: 1rem 0;
+      padding: 0.75rem 0.9rem;
+      border: 2px solid var(--line);
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .status[data-level="warning"], .status[data-level="critical"] { border-color: var(--danger); color: var(--danger); }
+    .status[data-level="watch"] { border-color: var(--warn); color: var(--warn); }
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 1.25rem 0 0.45rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.25rem;
+    }
+    ul { margin: 0; padding-inline-start: 1.2rem; }
+    li { margin: 0.3rem 0; }
+    .wx {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .wx div {
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.65rem;
+    }
+    .wx span { display: block; color: var(--muted); font-size: 0.8rem; }
+    .wx strong { font-size: 1.15rem; }
+    .alert {
+      border-inline-start: 3px solid var(--line);
+      padding: 0.35rem 0.6rem;
+      margin: 0.35rem 0;
+    }
+    .alert.warning, .alert.critical { border-color: var(--danger); }
+    .alert.watch { border-color: var(--warn); }
+    .note {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 0.75rem;
+    }
+    @media print {
+      .toolbar { display: none !important; }
+      .sheet { padding: 0; max-width: none; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="toolbar">
+      <button type="button" id="btn-print">Print / PDF</button>
+      <a id="back-link" href="/">← Map</a>
+    </div>
+    <header>
+      <h1>Noormap</h1>
+      <div class="meta" id="meta">—</div>
+    </header>
+    <div class="status" id="status" data-level="ok">—</div>
+    <h2 id="h-summary">Summary</h2>
+    <ul id="summary"></ul>
+    <h2 id="h-weather">Weather</h2>
+    <div class="wx" id="weather"></div>
+    <h2 id="h-alerts">Active alerts</h2>
+    <div id="alerts"></div>
+    <p class="note" id="honesty">
+      Heuristic risk and weather guidance only — not official earthquake prediction or a substitute for national emergency systems.
+    </p>
+  </div>
+  <script>
+    (async function () {
+      const params = new URLSearchParams(location.search);
+      const rawLang = (params.get("lang") || "ar").toLowerCase();
+      const lang = rawLang === "en" ? "en" : rawLang === "ar-sy" || rawLang === "sy" ? "ar-sy" : "ar";
+      const isAr = lang !== "en";
+      const region = params.get("region") || "";
+      document.documentElement.lang = isAr ? "ar" : "en";
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      const labels = !isAr
+        ? {
+            summary: "Summary",
+            weather: "Weather",
+            alerts: "Active alerts",
+            temp: "Temp",
+            wind: "Wind",
+            humidity: "Humidity",
+            print: "Print / PDF",
+            back: "← Map",
+            none: "No active alerts",
+            honesty: "Heuristic risk and weather guidance only — not scientific earthquake prediction or a substitute for official emergency systems.",
+            updated: "Updated",
+          }
+        : lang === "ar-sy"
+          ? {
+            summary: "الملخص",
+            weather: "الطقس",
+            alerts: "التنبيهات النشطة",
+            temp: "الحرارة",
+            wind: "الرياح",
+            humidity: "الرطوبة",
+            print: "طباعة / PDF",
+            back: "← الخريطة",
+            none: "ما في تنبيهات هلق",
+            honesty: "إرشاد مخاطر وطقس تقريبي بس — مو تنبؤ علمي بالزلازل ولا بديل عن أنظمة الطوارئ الرسمية.",
+            updated: "آخر تحديث",
+          }
+          : {
+            summary: "الملخص",
+            weather: "الطقس",
+            alerts: "التنبيهات النشطة",
+            temp: "الحرارة",
+            wind: "الرياح",
+            humidity: "الرطوبة",
+            print: "طباعة / PDF",
+            back: "← الخريطة",
+            none: "لا تنبيهات نشطة",
+            honesty: "إرشاد مخاطر وطقس تقريبي فقط — ليس تنبؤاً علمياً بالزلازل ولا بديلاً عن أنظمة الطوارئ الرسمية.",
+            updated: "آخر تحديث",
+          };
+
+      document.getElementById("h-summary").textContent = labels.summary;
+      document.getElementById("h-weather").textContent = labels.weather;
+      document.getElementById("h-alerts").textContent = labels.alerts;
+      document.getElementById("honesty").textContent = labels.honesty;
+      document.getElementById("btn-print").textContent = labels.print;
+      document.getElementById("back-link").textContent = labels.back;
+      document.getElementById("back-link").href = region ? `/?region=${encodeURIComponent(region)}&lang=${lang}` : `/?lang=${lang}`;
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+      const q = new URLSearchParams();
+      if (region) q.set("region", region);
+      const brief = await (await fetch("/api/brief" + (q.toString() ? `?${q}` : ""))).json();
+      const alertsPayload = await (await fetch("/api/alerts" + (q.toString() ? `?${q}` : ""))).json();
+
+      const scope = isAr ? (brief.region_ar || brief.country_ar || brief.country) : (brief.region || brief.country);
+      const when = brief.updated_at ? new Date(brief.updated_at).toLocaleString(isAr ? "ar" : "en") : "—";
+      document.getElementById("meta").textContent = `${scope} · ${labels.updated}: ${when}`;
+      document.title = `Noormap — ${scope}`;
+
+      const status = document.getElementById("status");
+      status.dataset.level = brief.status_level || "ok";
+      status.textContent = !isAr
+        ? (brief.status_en || "")
+        : lang === "ar-sy"
+          ? (brief.status_ar_sy || brief.status_ar || "")
+          : (brief.status_ar || "");
+
+      const lines = !isAr
+        ? (brief.summary_en || [])
+        : lang === "ar-sy"
+          ? (brief.summary_ar_sy || brief.summary_ar || [])
+          : (brief.summary_ar || []);
+      document.getElementById("summary").innerHTML = lines.map((l) => `<li>${l}</li>`).join("") || `<li>—</li>`;
+
+      const w = brief.weather || {};
+      document.getElementById("weather").innerHTML = `
+        <div><span>${labels.temp}</span><strong>${w.temp_max_c != null ? Math.round(w.temp_max_c) + "°C" : "—"}</strong></div>
+        <div><span>${labels.wind}</span><strong>${w.wind_avg_kmh != null ? Math.round(w.wind_avg_kmh) + " km/h" : "—"}</strong></div>
+        <div><span>${labels.humidity}</span><strong>${w.humidity_avg != null ? Math.round(w.humidity_avg) + "%" : "—"}</strong></div>
+      `;
+
+      const alerts = alertsPayload.alerts || [];
+      const box = document.getElementById("alerts");
+      if (!alerts.length) {
+        box.innerHTML = `<div class="alert">${labels.none}</div>`;
+      } else {
+        box.innerHTML = alerts
+          .slice(0, 12)
+          .map((a) => {
+            const title = isAr ? a.title_ar || a.title : a.title;
+            const place = isAr ? a.label_ar || a.region_ar : a.label || a.region;
+            return `<div class="alert ${a.severity || ""}"><strong>${title || ""}</strong>${place ? `<div>${place}</div>` : ""}</div>`;
+          })
+          .join("");
+      }
+
+      if (params.get("autoprint") === "1") {
+        setTimeout(() => window.print(), 400);
+      }
+    })().catch((err) => {
+      document.getElementById("status").textContent = String(err);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noormap</title>
+  <meta name="description" content="Noormap — خريطة مفتوحة المصدر للكوارث الطبيعية والطقس. دولة واحدة لكل نسخة. الافتراضي: سوريا." />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1a221c;
+      --panel: #141c17;
+      --ink: #e8efe6;
+      --muted: #9aafa0;
+      --accent: #c4a35a;
+      --line: rgba(232, 239, 230, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", "Source Sans 3", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    .brand {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .sub {
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+    h2 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin: 2rem 0 0.6rem;
+    }
+    p, li { color: var(--ink); }
+    .muted { color: var(--muted); }
+    ul { padding-inline-start: 1.2rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+      margin: 1rem 0;
+    }
+    a { color: var(--accent); }
+    nav {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0 0;
+    }
+    nav a {
+      text-decoration: none;
+      border: 1px solid rgba(196, 163, 90, 0.4);
+      padding: 0.35rem 0.7rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    code {
+      font-size: 0.88em;
+      background: rgba(255,255,255,0.05);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+    }
+    .en { font-family: "Source Sans 3", "IBM Plex Sans Arabic", sans-serif; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 2.2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">Noormap</div>
+    <div class="sub">خريطة كوارث وطقس — مفتوحة المصدر</div>
+    <nav>
+      <a id="src" href="../">المصدر على GitHub</a>
+    </nav>
+
+    <p>نسخة واحدة لكل بلد. الافتراضي: <strong>سوريا</strong>. غيّر <code>config.yaml</code> وأعد التشغيل لاستهداف بلد آخر. البيانات من مصادر مجانية فقط.</p>
+
+    <div class="card">
+      <strong>ليس إنذاراً رسمياً.</strong>
+      <p class="muted" style="margin:0.4rem 0 0">لا يتنبأ بالزلازل علمياً. طبقة المخاطر إرشادية. راجع دائماً القنوات الرسمية للطوارئ.</p>
+    </div>
+
+    <h2>ماذا يعرض؟</h2>
+    <ul>
+      <li>حرائق (NASA FIRMS)</li>
+      <li>زلازل (USGS + EMSC)</li>
+      <li>أحداث طبيعية (NASA EONET)</li>
+      <li>طقس وجودة هواء وغبار (Open-Meteo / CAMS)</li>
+      <li>تنبيهات تقريبية: حر، خطر حريق، مطر غزير، رياح</li>
+    </ul>
+
+    <h2>التشغيل محلياً</h2>
+    <div class="card">
+      <code>pip install -r requirements.txt</code><br />
+      <code>uvicorn backend.app.main:app --host 127.0.0.1 --port 8000</code>
+      <p class="muted" style="margin:0.6rem 0 0">الخريطة نفسها تحتاج خادماً بايثون. صفحات GitHub هذه موقع تعريفي فقط.</p>
+    </div>
+
+    <hr />
+
+    <div class="en" lang="en" dir="ltr">
+      <h2>English</h2>
+      <p>Open-source, country-configurable disaster and weather map. Default focus: Syria. Fork, change <code>config.yaml</code>, host your own instance.</p>
+      <p class="muted">This GitHub Pages site is documentation. The map runtime is a FastAPI app — see the repository README.</p>
+      <p>License: MIT. Data: NASA, USGS, EMSC, Open-Meteo/CAMS, OpenStreetMap.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var parts = location.pathname.replace(/\/+$/, "").split("/");
+      var repo = parts[parts.length - 1] === "docs" ? parts[parts.length - 2] : parts[parts.length - 1];
+      if (location.hostname.endsWith("github.io") && repo) {
+        var user = location.hostname.split(".")[0];
+        document.getElementById("src").href = "https://github.com/" + user + "/" + repo;
+      }
+    })();
+  </script>
+</body>
+</html>
